@@ -1,28 +1,19 @@
-"""project URL Configuration
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/4.0/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
-from django.contrib import admin
-from django.urls import path 
+from django.urls import path
 from . import views
 
 urlpatterns = [
-    #path('admin/', views.index,name = 'index'),
-    path('', views.index,name='index'),
-    path('home/', views.chatBot,name='chatBot'),
-    path('question/', views.question,name='chatBot2'),
-    path('interview/', views.interview,name='chatBot3'),
-    path('interview2/', views.interview2,name='chatBot4'),
-    path('show_chatbot/<str:pk>/', views.show_chatbot,name='show_chatbot')
-    ]
+    # Traditional tree chatbot
+    path('', views.index, name='index'),
+    path('home/', views.chatBot, name='chatBot'),
+    path('question/', views.question, name='question'),
+    path('interview/', views.interview, name='interview'),
+    path('show_chatbot/<str:pk>/', views.show_chatbot, name='show_chatbot'),
 
+    # ML-powered REST API
+    path('api/chat/', views.api_chat, name='api_chat'),
+    path('api/history/<str:session_id>/', views.api_history, name='api_history'),
+    path('api/retrain/', views.api_retrain, name='api_retrain'),
+
+    # Widget demo page
+    path('widget-demo/', views.widget_demo, name='widget_demo'),
+]

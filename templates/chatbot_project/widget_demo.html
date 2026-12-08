@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chatbot Widget Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f4f6fb; color: #1a1a2e; }
+    .hero { max-width: 800px; margin: 60px auto; padding: 0 24px; }
+    h1 { font-size: 2rem; font-weight: 700; margin-bottom: 12px; }
+    p { color: #555; line-height: 1.6; margin-bottom: 24px; }
+    .code-block { background: #1e1e2e; color: #cdd6f4; border-radius: 12px; padding: 24px; font-family: monospace; font-size: 14px; line-height: 1.7; overflow-x: auto; margin-bottom: 24px; }
+    .code-block .comment { color: #6c7086; }
+    .code-block .tag { color: #89b4fa; }
+    .code-block .attr { color: #cba6f7; }
+    .code-block .val { color: #a6e3a1; }
+    .badge { display: inline-block; background: #6366f1; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 20px; }
+    .endpoints { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.07); margin-bottom: 32px; }
+    .endpoints h2 { font-size: 1.1rem; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; padding: 8px 12px; background: #f4f6fb; border-bottom: 2px solid #e0e0e0; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; }
+    code { background: #f0f0f5; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <span class="badge">Live Demo</span>
+    <h1>Chatbot Widget</h1>
+    <p>The floating chat bubble in the bottom-right corner is the embeddable widget. Click it to start chatting. Add it to any website with two lines of code.</p>
+
+    <div class="endpoints">
+      <h2>Embed on any website</h2>
+      <div class="code-block">
+<span class="comment">&lt;!-- Step 1: Configure --&gt;</span>
+<span class="tag">&lt;script&gt;</span>
+  window.ChatbotConfig = {
+    <span class="attr">apiUrl</span>:      <span class="val">'https://yoursite.com/api/chat/'</span>,
+    <span class="attr">botName</span>:     <span class="val">'My Assistant'</span>,
+    <span class="attr">primaryColor</span>: <span class="val">'#6366f1'</span>,
+    <span class="attr">welcomeMsg</span>:   <span class="val">'Hi! How can I help?'</span>,
+    <span class="attr">position</span>:     <span class="val">'right'</span>,   <span class="comment">// or 'left'</span>
+  };
+<span class="tag">&lt;/script&gt;</span>
+
+<span class="comment">&lt;!-- Step 2: Load widget --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"https://yoursite.com/static/widget/chatbot-widget.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+      </div>
+    </div>
+
+    <div class="endpoints">
+      <h2>REST API Endpoints</h2>
+      <table>
+        <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+        <tr><td><code>POST</code></td><td><code>/api/chat/</code></td><td>Send message, get ML-powered response</td></tr>
+        <tr><td><code>GET</code></td><td><code>/api/history/&lt;session_id&gt;/</code></td><td>Get conversation history</td></tr>
+        <tr><td><code>POST</code></td><td><code>/api/retrain/</code></td><td>Retrain model from updated intents</td></tr>
+      </table>
+    </div>
+
+    <div class="endpoints">
+      <h2>Example API call</h2>
+      <div class="code-block">
+fetch(<span class="val">'/api/chat/'</span>, {
+  method: <span class="val">'POST'</span>,
+  headers: { <span class="val">'Content-Type'</span>: <span class="val">'application/json'</span> },
+  body: JSON.stringify({ message: <span class="val">'hello'</span>, session_id: <span class="val">'user-123'</span> })
+})
+.then(r => r.json())
+.then(data => {
+  console.log(data.response);    <span class="comment">// "Hello! How can I help you today?"</span>
+  console.log(data.intent);      <span class="comment">// "greeting"</span>
+  console.log(data.confidence);  <span class="comment">// 0.9731</span>
+});
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot Widget -->
+  <script>
+    window.ChatbotConfig = {
+      apiUrl: '/api/chat/',
+      botName: 'AI Assistant',
+      primaryColor: '#6366f1',
+      welcomeMsg: 'Hi! I am an AI-powered chatbot. Ask me anything!',
+    };
+  </script>
+  {% load static %}
+  <script src="{% static 'widget/chatbot-widget.js' %}"></script>
+</body>
+</html>

@@ -1,277 +1,178 @@
 {
-    "intents": [
-  
-        {
-            "tag":"apply",
-            "patterns":[
-                "Apply for Hospital Daily Cash Policy",
-                "Apply for Current Account",
-                "Apply for Savings Account",
-                "Apply for NR Account",
-                "Apply for Fixed Deposit",
-                "Open Fixed Deposit / <br>Recurring Deposit Account",
-                "Download Passbook"
-  
-            ],
-            "responses":[
-                "fill the details"
-  
-            ]
-        },
-        {
-            "tag": "main menu",
-            "patterns": [
-                "<-Go BACk TO MAIN MENU"
-            ],
-            "responses": [
-                
-                "Balance & Statement",
-                 "Credit Card Services",
-                 "Apply for New Products",
-                 "Open Fixed Deposit Now!",
-                 "Convert to EMI",
-                 "Apply for Hospital Daily Cash Policy",
-  
-                 "MyCard App"
-                 
-            ]
-        },
-        {
-            "tag":"Balance",
-            "patterns":[
-                "Balance & Statement"
-            ],
-            "responses":[
-                "Check your Bank Account Balance",
-                "Download your Bank Account <br>Statement",
-                "View Credit Card Statement Summary"
-                
-            ]
-        },
-        {
-          "tag":"download",
-          "patterns":[
-              " Account Statement "
-          ],
-          "responses":[
-              "Download Statement here"
-              
-              
-          ]
-      },
-      {
-          "tag":"statement",
-          "patterns":[
-              "Download Statement here"
-          ],
-          "responses":[
-              "details",
-              "<- Go back to main menu"
-              
-              
-          ]
-      },
-  
-        {
-         "tag":"credit",
-         "patterns":[
-            "credit Card",
-            "View Credit Card Statement Summary"
-         ],
-         "responses":[
-            
-            "Reset credit card PIN",
-            "Book Transactions into EMIs",
-            "Recharge & Pay Utility Bills",
-            "Set Auto-pay for Utility Bills",
-            "Apply for Credit Card",
-            "View Credit Card Summary",
-            "Opt for E-statement",
-            "View Last 5 Transactions",
-            "Download Credit Card Statement",
-            "Last Payment Details",
-            "Reward Point Summary",
-            "Check Credit Limit",
-            "Increase Credit Limit",
-            "Credit Card Offers",
-            "<- Go back to main menu"
-         ]
-  
-        },
-        {
-            "tag":"OFD",
-            "patterns":[
-               "Fixed Deposit"
-            ],
-            "responses":[ 
-                "Open a Fixed Deposit",
-                "Open a Recurring Deposit"
-            ]
-   
-           },
-           {
-            "tag":"Recurring",
-            "patterns":[
-                "Open a Fixed Deposit",
-                "Open a Recurring Deposit",
-                "Download Passbook"
-            ],
-            "responses":[ 
-                "fill the details",
-                "<- Go back to main menu"
-            ]
-   
-        },
-  
-        {
-            "tag":"Products",
-            "patterns":[
-               "New Products"
-            ],
-            "responses":[ 
-                "Apply for Current Account",
-                "Apply for Savings Account",
-                "Apply for NR Account",
-                "Apply for NR Deposit",
-                "Apply for Fixed Deposit",
-                "Apply for Personal Loan",
-                "Apply for Credit Cards"
-   
-            ]
-   
-           },
-           {
-            "tag":"Fixed Depositaccount",
-            "patterns":[
-               "Open Fixed Deposit Now!"
-            ],
-            "responses":[ 
-                "Open a Fixed Deposit",
-                "Open a Recurring Deposit"
-            ]
-   
-           },
-           {
-            "tag":"EMI",
-            "patterns":[
-               "Convert to EMI"
-            ],
-            "responses":[ 
-                "Related Questions...",
-                "Which transactions can be converted into <br>Split n Pay?",
-                "How can I make payment towards my <br> Split n Pay?"
-                
-            ]
-   
-           },
-           
-           {
-            "tag":"credit&debit",
-            "patterns":[
-               "Apply for Crest Debit Card"
-            ],
-            "responses":[ 
-                "Related Questions...",
-                "What is the limit for Crest Debit<br> Card?",
-                "What are the offers and benefits of <br>Crest Debit Card?"
-                
-            ]
-   
-           },
-           {
-            "tag":"inquiry",
-            "patterns":[
-               "Check your Bank Account Balance"
-            ],
-            "responses":[ 
-                "As per our records of your Account Balance <br>is $784591",
-                "Go for more know  about your Account",
-                "<-Go BACk TO MAIN MENU"
-                
-            ]
-           },
-           {
-            "tag":"submit",
-            "patterns":[
-               "submit"
-            ],
-            "responses":[ 
-                "Details has been submitted",
-                "<-Go BACk TO MAIN MENU"
-                
-            ]
-          },
-          {
-              "tag":"location",
-              "patterns":[
-                  "ATM Location"
-               ],
-               "responses":[ 
-                   "view in our google maps",
-                   "<-Go BACk TO MAIN MENU"
-               ]
-             },
-             {
-              "tag":"more information",
-              "patterns":[
-                  "Go for more know  about your Account",
-                  " <- BACk TO previous "
-               ],
-               "responses":[ 
-                   "my account number ",
-                   "my fixed deposite numbers",
-                   "know about my loan",
-                   "Download Passbook"
-               ]
-             },
-             {
-              "tag":"account number ",
-              "patterns":[
-                  "my account number"
-               ],
-               "responses":[ 
-                   "<- BACk TO previous"
-                  
-               ]
-             },
-             {
-              "tag":"loan number ",
-              "patterns":[
-                  "know about my loan"
-               ],
-               "responses":[ 
-                  "your loan ",
-                   "<- BACk TO previous"
-                  
-               ]
-             },
-             {
-              "tag":"fixed deposite",
-              "patterns":[
-                  "my fixed deposite numbers"
-               ],
-               "responses":[ 
-                  "my fixed deposite numbers is 5544",
-                   "<- BACk TO previous"
-                  
-               ]
-             },
-             {
-                "tag":"15",
-                "patterns":[
-                    "what is your name ?"
-                 ],
-                 "responses":[ 
-                    "bhoot",
-                     "prait",
-                     "dayan"
-                    
-                 ]
-               }
-             
-             
-       
-  
-    ]
-  }
-  
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi", "hello", "hey", "good morning", "good evening", "good afternoon",
+        "howdy", "what's up", "how are you", "greetings", "hi there", "hello there"
+      ],
+      "responses": [
+        "Hello! How can I help you today?",
+        "Hi there! What can I do for you?",
+        "Hey! I'm here to help. What do you need?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye", "goodbye", "see you", "see you later", "take care",
+        "quit", "exit", "thanks bye", "thank you bye", "cya"
+      ],
+      "responses": [
+        "Goodbye! Have a great day!",
+        "See you later! Feel free to come back anytime.",
+        "Take care! Let me know if you need anything else."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks", "thank you", "that's helpful", "awesome", "great", "perfect",
+        "cheers", "thank you so much", "many thanks", "appreciated"
+      ],
+      "responses": [
+        "You're welcome!",
+        "Happy to help!",
+        "Glad I could assist!"
+      ]
+    },
+    {
+      "tag": "help",
+      "patterns": [
+        "help", "what can you do", "what do you do", "how do you work",
+        "i need help", "can you help me", "support", "assist me",
+        "what are your features", "what can I ask you"
+      ],
+      "responses": [
+        "I can help you with product info, pricing, contact details, FAQs, and general queries. Just ask!",
+        "Sure! Ask me about our products, services, pricing, or how to get in touch with us."
+      ]
+    },
+    {
+      "tag": "about",
+      "patterns": [
+        "who are you", "what are you", "tell me about yourself",
+        "are you a bot", "are you a robot", "are you human", "are you AI",
+        "what is your name", "introduce yourself"
+      ],
+      "responses": [
+        "I'm an AI-powered chatbot here to assist you 24/7. I can answer your questions instantly!",
+        "I'm a virtual assistant powered by machine learning. I'm here to help you get quick answers."
+      ]
+    },
+    {
+      "tag": "contact",
+      "patterns": [
+        "contact", "contact us", "how to reach you", "phone number", "email",
+        "support email", "customer service", "get in touch", "call you",
+        "where are you located", "address", "office location"
+      ],
+      "responses": [
+        "You can reach us at support@example.com or call +1-800-000-0000. We're available Mon-Fri, 9AM-6PM.",
+        "Contact our support team at support@example.com. We typically respond within 24 hours!"
+      ]
+    },
+    {
+      "tag": "pricing",
+      "patterns": [
+        "price", "pricing", "cost", "how much", "fee", "subscription",
+        "plans", "packages", "how much does it cost", "what is the price",
+        "do you have a free plan", "free trial", "discount"
+      ],
+      "responses": [
+        "We offer flexible pricing plans starting from $9/month. Visit our pricing page for details!",
+        "Check out our pricing page for the latest plans and offers. We also offer a 14-day free trial!"
+      ]
+    },
+    {
+      "tag": "products",
+      "patterns": [
+        "products", "services", "what do you offer", "what do you sell",
+        "your offerings", "what services do you provide", "features",
+        "tell me about your products", "show me products"
+      ],
+      "responses": [
+        "We offer a range of products and services tailored for your needs. Visit our Products page to explore!",
+        "Our services include [Product A], [Product B], and [Product C]. Want details on any specific one?"
+      ]
+    },
+    {
+      "tag": "demo",
+      "patterns": [
+        "demo", "book a demo", "schedule a demo", "free demo", "trial",
+        "can I see it in action", "show me a demo", "request demo"
+      ],
+      "responses": [
+        "Sure! You can book a free demo at example.com/demo. Our team will reach out within 24 hours.",
+        "Great choice! Schedule a personalized demo at example.com/demo — it's completely free."
+      ]
+    },
+    {
+      "tag": "faq_refund",
+      "patterns": [
+        "refund", "money back", "cancel subscription", "cancellation policy",
+        "how do I cancel", "refund policy", "return policy", "get my money back"
+      ],
+      "responses": [
+        "We offer a 30-day money-back guarantee. Contact support@example.com to initiate a refund.",
+        "Cancellations can be made anytime. Refunds are processed within 5-7 business days."
+      ]
+    },
+    {
+      "tag": "faq_account",
+      "patterns": [
+        "forgot password", "reset password", "can't login", "login issue",
+        "how to create account", "sign up", "register", "my account",
+        "account problem", "delete account", "how to delete my account"
+      ],
+      "responses": [
+        "To reset your password, click 'Forgot Password' on the login page and follow the instructions.",
+        "For account issues, visit example.com/account or contact support@example.com."
+      ]
+    },
+    {
+      "tag": "faq_shipping",
+      "patterns": [
+        "shipping", "delivery", "how long does delivery take", "track order",
+        "where is my order", "delivery time", "shipping cost", "free shipping"
+      ],
+      "responses": [
+        "Standard delivery takes 3-5 business days. Express options are also available at checkout.",
+        "You can track your order at example.com/track using your order number."
+      ]
+    },
+    {
+      "tag": "hours",
+      "patterns": [
+        "working hours", "business hours", "when are you open",
+        "opening hours", "are you open now", "office hours"
+      ],
+      "responses": [
+        "Our team is available Monday to Friday, 9AM to 6PM (EST).",
+        "We're open Mon-Fri, 9AM-6PM. Outside these hours, feel free to email us!"
+      ]
+    },
+    {
+      "tag": "complaint",
+      "patterns": [
+        "complaint", "complain", "not satisfied", "bad service", "issue",
+        "problem", "not working", "bug", "error", "broken"
+      ],
+      "responses": [
+        "I'm sorry to hear that! Please email us at support@example.com and we'll resolve this ASAP.",
+        "We apologize for the inconvenience. Our support team at support@example.com will help you right away."
+      ]
+    },
+    {
+      "tag": "social_media",
+      "patterns": [
+        "social media", "facebook", "twitter", "instagram", "linkedin",
+        "follow you", "your social", "youtube channel"
+      ],
+      "responses": [
+        "Follow us on LinkedIn, Twitter, and Instagram @example for the latest updates!",
+        "Stay connected with us on social media! Search for @example on your favorite platform."
+      ]
+    }
+  ]
+}

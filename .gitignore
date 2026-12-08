@@ -13,9 +13,11 @@ build/
 db.sqlite3
 db.sqlite3-journal
 local_settings.py
-/static/
 /staticfiles/
 /media/
+
+# ML model (auto-generated — run python manage.py train_model)
+chatbot_model.pkl
 
 # Environment
 .env
